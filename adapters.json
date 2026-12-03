@@ -65,7 +65,7 @@
     {
       "id": "telegram",
       "kind": "adapter",
-      "name": "Telegram",
+      "name": "TgOfficialAdapter",
       "description": "接入 Telegram 机器人，支持 Bot API、MTProto 与大文件自动切换的 hybrid 模式，提供消息、媒体、按钮、群管理及 Telegram Model 扩展接口。",
       "authors": [
         {
@@ -73,12 +73,12 @@
           "url": "https://github.com/ShirokaProject"
         }
       ],
-      "repository": "https://github.com/ShirokaProject/ShiroBot.TelegramAdapter",
+      "repository": "https://github.com/ShirokaProject/TgOfficialAdapter",
       "platform": "telegram",
       "protocol": "telegram",
       "release": {
         "required": true,
-        "assetPattern": "ShiroBot.TelegramAdapter.zip"
+        "assetPattern": "*T*g*a*Adapter.zip"
       },
       "deprecated": false
     }
