@@ -61,6 +61,26 @@
         "assetPattern": "ShiroBot.LagrangeAdapter.zip"
       },
       "deprecated": false
+    },
+    {
+      "id": "telegram",
+      "kind": "adapter",
+      "name": "Telegram",
+      "description": "接入 Telegram 机器人，支持 Bot API、MTProto 与大文件自动切换的 hybrid 模式，提供消息、媒体、按钮、群管理及 Telegram Model 扩展接口。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/ShiroBot.TelegramAdapter",
+      "platform": "telegram",
+      "protocol": "telegram",
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.TelegramAdapter.zip"
+      },
+      "deprecated": false
     }
   ]
 }
