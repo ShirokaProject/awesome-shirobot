@@ -81,6 +81,26 @@
         "assetPattern": "*T*g*a*Adapter.zip"
       },
       "deprecated": false
+    },
+    {
+      "id": "telegram-user",
+      "kind": "adapter",
+      "name": "TgUserAdapter",
+      "description": "通过 MTProto 接入 Telegram 个人账号，支持消息和媒体收发、会话与历史查询，以及 Telegram Model 用户账号接口。首次授权使用 TgUserLogin。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/TgUserAdapter",
+      "platform": "telegram",
+      "protocol": "telegram",
+      "release": {
+        "required": true,
+        "assetPattern": "TgUserAdapter.zip"
+      },
+      "deprecated": false
     }
   ]
 }
