@@ -229,6 +229,25 @@
         "assetPattern": "ShiroBot.MemePlugin.zip"
       },
       "deprecated": false
+    },
+    {
+      "id": "webhook",
+      "kind": "plugin",
+      "name": "Webhook",
+      "description": "通过 HTTP Webhook 将文本和图片推送到多个适配器实例的群聊或私聊，支持令牌鉴权、自定义路径和 Dashboard 调用测试。",
+      "category": "integration",
+      "authors": [
+        {
+          "name": "geruipu",
+          "url": "https://github.com/greepar"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/ShiroBot.Plugin.Webhook",
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.Plugin.Webhook.zip"
+      },
+      "deprecated": false
     }
   ]
 }
