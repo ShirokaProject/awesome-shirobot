@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T16:59:55.762Z",
+  "source": "https://github.com/ShirokaProject/awesome-shirobot/blob/main/adapters.json",
+  "adapters": [
+    {
+      "id": "lagrange",
+      "kind": "adapter",
+      "name": "Lagrange V2",
+      "description": "基于 Lagrange.Core V2 的进程内 QQ 适配器，支持多实例、扫码、账号密码和保存会话快速登录、自定义 AppInfo 与 PC 签名服务。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/ShiroBot.LagrangeAdapter",
+      "platform": "qq",
+      "protocol": "lagrange-v2",
+      "deprecated": false,
+      "license": "GPL-3.0",
+      "compatibility": {
+        "shirobot": "unknown",
+        "framework": "net11.0",
+        "status": "verified",
+        "message": "Requirements read from release assembly metadata; not a runtime compatibility test.",
+        "abi": {
+          "ShiroBot.Model.QQ": "1.4.0.0",
+          "ShiroBot.SDK": "1.5.0.0"
+        },
+        "frameworks": [
+          ".NETCoreApp,Version=v11.0"
+        ],
+        "assemblies": [
+          {
+            "path": "ShiroBot.LagrangeAdapter.dll",
+            "name": "ShiroBot.LagrangeAdapter",
+            "framework": ".NETCoreApp,Version=v11.0"
+          }
+        ]
+      },
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.LagrangeAdapter.zip",
+        "version": "0.1.24",
+        "prerelease": false,
+        "publishedAt": "2026-12-11T15:37:01.000Z",
+        "pageUrl": "https://github.com/ShirokaProject/ShiroBot.LagrangeAdapter/releases/tag/v0.1.24",
+        "downloadCount": 99,
+        "asset": {
+          "name": "ShiroBot.LagrangeAdapter.zip",
+          "url": "https://github.com/ShirokaProject/ShiroBot.LagrangeAdapter/releases/download/v0.1.24/ShiroBot.LagrangeAdapter.zip",
+          "size": 1251729,
+          "digest": "sha256:2d53b17aaa05a80ebfc03e580cbaefc1c52941c5eaf237c706a1c1c0e96ba6d5"
+        }
+      },
+      "health": {
+        "status": "available",
+        "message": "Latest release asset is available."
+      }
+    },
+    {
+      "id": "milky",
+      "kind": "adapter",
+      "name": "Milky",
+      "description": "通过 Milky (QQ NT) 协议接入 QQ 平台的官方适配器，覆盖消息、群管理、文件与事件流。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/Shirobot.Adapter.Milky",
+      "platform": "qq",
+      "protocol": "milky",
+      "deprecated": false,
+      "license": "GPL-3.0",
+      "compatibility": {
+        "shirobot": "unknown",
+        "framework": "net10.0",
+        "status": "verified",
+        "message": "Requirements read from release assembly metadata; not a runtime compatibility test.",
+        "abi": {
+          "ShiroBot.Model.QQ": "1.0.0.0",
+          "ShiroBot.SDK": "1.2.0.0"
+        },
+        "frameworks": [
+          ".NETCoreApp,Version=v10.0"
+        ],
+        "assemblies": [
+          {
+            "path": "ShiroBot.Adapter.Milky.dll",
+            "name": "ShiroBot.Adapter.Milky",
+            "framework": ".NETCoreApp,Version=v10.0"
+          }
+        ]
+      },
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.Adapter.Milky.zip",
+        "version": "2.2.6",
+        "prerelease": false,
+        "publishedAt": "2026-10-11T16:38:53.000Z",
+        "pageUrl": "https://github.com/ShirokaProject/Shirobot.Adapter.Milky/releases/tag/v2.2.6",
+        "downloadCount": 71,
+        "asset": {
+          "name": "ShiroBot.Adapter.Milky.zip",
+          "url": "https://github.com/ShirokaProject/Shirobot.Adapter.Milky/releases/download/v2.2.6/ShiroBot.Adapter.Milky.zip",
+          "size": 146212,
+          "digest": "sha256:928b2152826105276a7b59ae2360e8aba96dc1d2882aa5d6c86782f83e40dfe5"
+        }
+      },
+      "health": {
+        "status": "available",
+        "message": "Latest release asset is available."
+      }
+    },
+    {
+      "id": "qq-official",
+      "kind": "adapter",
+      "name": "QQ 官方机器人",
+      "description": "基于 QQ Bot OpenAPI v2 接入 QQ 官方机器人，支持群聊与私聊消息、媒体上传、Markdown、按钮及私聊流式回复。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/Shirobot.Adapter.QQPlatform",
+      "platform": "qq-official",
+      "protocol": "qq-official",
+      "deprecated": false,
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shirobot": "unknown",
+        "framework": "net11.0",
+        "status": "verified",
+        "message": "Requirements read from release assembly metadata; not a runtime compatibility test.",
+        "abi": {
+          "ShiroBot.Model.QQ": "1.1.0.0",
+          "ShiroBot.SDK": "1.5.0.0"
+        },
+        "frameworks": [
+          ".NETCoreApp,Version=v11.0"
+        ],
+        "assemblies": [
+          {
+            "path": "asset.dll",
+            "name": "ShiroBot.Adapter.QQPlatform",
+            "framework": ".NETCoreApp,Version=v11.0"
+          }
+        ]
+      },
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.Adapter.QQPlatform.dll",
+        "version": "0.5.0",
+        "prerelease": false,
+        "publishedAt": "2026-11-25T19:35:04.000Z",
+        "pageUrl": "https://github.com/ShirokaProject/Shirobot.Adapter.QQPlatform/releases/tag/v0.5.0",
+        "downloadCount": 82,
+        "asset": {
+          "name": "ShiroBot.Adapter.QQPlatform.dll",
+          "url": "https://github.com/ShirokaProject/Shirobot.Adapter.QQPlatform/releases/download/v0.5.0/ShiroBot.Adapter.QQPlatform.dll",
+          "size": 689664,
+          "digest": "sha256:7fad56342a5fb6cbce058ba905b982c15e9b6bfaf3cdf4584cdfb8d2bffef196"
+        }
+      },
+      "health": {
+        "status": "available",
+        "message": "Latest release asset is available."
+      }
+    },
+    {
+      "id": "telegram",
+      "kind": "adapter",
+      "name": "TgOfficialAdapter",
+      "description": "接入 Telegram 机器人，支持 Bot API、MTProto 与大文件自动切换的 hybrid 模式，提供消息、媒体、按钮、群管理及 Telegram Model 扩展接口。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/TgOfficialAdapter",
+      "platform": "telegram",
+      "protocol": "telegram",
+      "deprecated": false,
+      "license": "GPL-3.0",
+      "compatibility": {
+        "shirobot": "unknown",
+        "framework": "net11.0",
+        "status": "verified",
+        "message": "Requirements read from release assembly metadata; not a runtime compatibility test.",
+        "abi": {
+          "ShiroBot.Model.Telegram": "1.1.0.0",
+          "ShiroBot.SDK": "1.5.0.0"
+        },
+        "frameworks": [
+          ".NETCoreApp,Version=v11.0"
+        ],
+        "assemblies": [
+          {
+            "path": "TgOfficialAdapter.dll",
+            "name": "TgOfficialAdapter",
+            "framework": ".NETCoreApp,Version=v11.0"
+          }
+        ]
+      },
+      "release": {
+        "required": true,
+        "assetPattern": "*T*g*a*Adapter.zip",
+        "version": "0.1.1",
+        "prerelease": false,
+        "publishedAt": "2026-12-03T16:29:11.000Z",
+        "pageUrl": "https://github.com/ShirokaProject/TgOfficialAdapter/releases/tag/v0.1.1",
+        "downloadCount": 13,
+        "asset": {
+          "name": "TgOfficialAdapter.zip",
+          "url": "https://github.com/ShirokaProject/TgOfficialAdapter/releases/download/v0.1.1/TgOfficialAdapter.zip",
+          "size": 703626,
+          "digest": "sha256:001091f4a04ac85df1340f48acf57d8165be6183aadd06bb3b28361f8b1c91cc"
+        }
+      },
+      "health": {
+        "status": "available",
+        "message": "Latest release asset is available."
+      }
+    },
+    {
+      "id": "telegram-user",
+      "kind": "adapter",
+      "name": "TgUserAdapter",
+      "description": "通过 MTProto 接入 Telegram 个人账号，支持消息和媒体收发、会话与历史查询，以及 Telegram Model 用户账号接口。首次授权使用 TgUserLogin。",
+      "authors": [
+        {
+          "name": "ShirokaProject",
+          "url": "https://github.com/ShirokaProject"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/TgUserAdapter",
+      "platform": "telegram",
+      "protocol": "telegram",
+      "deprecated": false,
+      "license": "GPL-3.0",
+      "compatibility": {
+        "shirobot": "unknown",
+        "framework": "net11.0",
+        "status": "verified",
+        "message": "Requirements read from release assembly metadata; not a runtime compatibility test.",
+        "abi": {
+          "ShiroBot.Model.Telegram": "1.1.0.0",
+          "ShiroBot.SDK": "1.5.0.0"
+        },
+        "frameworks": [
+          ".NETCoreApp,Version=v11.0"
+        ],
+        "assemblies": [
+          {
+            "path": "TgUserAdapter.dll",
+            "name": "TgUserAdapter",
+            "framework": ".NETCoreApp,Version=v11.0"
+          }
+        ]
+      },
+      "release": {
+        "required": true,
+        "assetPattern": "TgUserAdapter.zip",
+        "version": "0.1.0",
+        "prerelease": false,
+        "publishedAt": "2026-12-03T16:28:32.000Z",
+        "pageUrl": "https://github.com/ShirokaProject/TgUserAdapter/releases/tag/v0.1.0",
+        "downloadCount": 5,
+        "asset": {
+          "name": "TgUserAdapter.zip",
+          "url": "https://github.com/ShirokaProject/TgUserAdapter/releases/download/v0.1.0/TgUserAdapter.zip",
+          "size": 609290,
+          "digest": "sha256:48b5c831258e0d5713ec4270908f796ddf9ccc94d94706a152c197b95359e417"
+        }
+      },
+      "health": {
+        "status": "available",
+        "message": "Latest release asset is available."
+      }
+    }
+  ]
+}
