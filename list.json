@@ -248,6 +248,25 @@
         "assetPattern": "ShiroBot.Plugin.Webhook.zip"
       },
       "deprecated": false
+    },
+    {
+      "id": "playground",
+      "kind": "plugin",
+      "name": "Playground",
+      "description": "通过 Docker 沙盒执行 Bash、Python、Node.js、代码编译和媒体处理，支持 AIChat 附件、跨消息工作区复用与永久 Python 环境。",
+      "category": "utility",
+      "authors": [
+        {
+          "name": "greepar",
+          "url": "https://github.com/greepar"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/ShiroBot.Plugin.Playground",
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.Plugin.Playground.dll"
+      },
+      "deprecated": false
     }
   ]
 }
