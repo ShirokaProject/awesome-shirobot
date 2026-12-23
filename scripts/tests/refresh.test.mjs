@@ -28,7 +28,7 @@ test("market refresh isolates hidden repositories and restores them when public"
     await writeFile(join(dir, file), JSON.stringify(document));
   }
 
-  const cache = join(dir, ".cache", "contracts-v2");
+  const cache = join(dir, ".cache", "contracts-v4");
   await mkdir(cache, { recursive: true });
   await writeFile(join(cache, `${digest}.json`), JSON.stringify({ status: "verified" }));
   await writeFile(join(dir, "mock-github.mjs"), `

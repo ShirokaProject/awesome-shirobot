@@ -12,7 +12,8 @@ let build;
 
 export async function inspectAsset(url, size, expectedDigest, name) {
   if (size > limit) throw new Error("Release asset exceeds marketplace size limit");
-  const cacheDir = resolve(import.meta.dirname, "../.cache/contracts-v2");
+  const nativeArchive = name.toLowerCase() === "native.zip";
+  const cacheDir = resolve(import.meta.dirname, "../.cache/contracts-v4", nativeArchive ? "native" : ".");
   if (expectedDigest) {
     const cachePath = join(cacheDir, expectedDigest.toLowerCase().slice(7) + ".json");
     try { return { digest: expectedDigest.toLowerCase(), contract: JSON.parse(await readFile(cachePath, "utf8")) }; }
@@ -42,13 +43,14 @@ export async function inspectAsset(url, size, expectedDigest, name) {
   let contract;
   let parsed = false;
   try {
-    const path = join(dir, name.toLowerCase().endsWith(".zip") ? "asset.zip" : "asset.dll");
+    const path = join(dir, nativeArchive ? "native.zip" : name.toLowerCase().endsWith(".zip") ? "asset.zip" : "asset.dll");
     await writeFile(path, data);
     try {
-      const { stdout } = await exec("dotnet", [inspector, path], { env, timeout: 30_000, maxBuffer: 1024 * 1024 });
+      const { stdout } = await exec("dotnet", ["--roll-forward", "Major", inspector, path], { env, timeout: 30_000, maxBuffer: 1024 * 1024 });
       contract = JSON.parse(stdout);
       parsed = true;
-    } catch {
+    } catch (error) {
+      if (nativeArchive || error.code === 2) throw new Error("Invalid native archive or runtime manifest", { cause: error });
       contract = { status: "unknown", message: "Release metadata could not be safely inspected.", abi: {}, frameworks: [], assemblies: [] };
     }
   } finally { await rm(dir, { recursive: true, force: true }); }

@@ -1,7 +1,14 @@
 #if LEGACY_API
 [assembly: ShiroBot.SDK.Core.ShiroBotApiCompatibility("invalid-ignored", "invalid-ignored")]
 #endif
-public static class Plugin
+#if GENERAL_PLUGIN
+[ShiroBot.SDK.Core.BotPlugin("demo", Category = ShiroBot.SDK.Core.PluginCategory.Utility, Models = [])]
+#elif MODEL_PLUGIN
+[ShiroBot.SDK.Core.BotPlugin("demo", Category = ShiroBot.SDK.Core.PluginCategory.Utility, Models = ["QQ", "Telegram", "qq"])]
+#elif DEPENDENCY_PLUGIN
+[ShiroBot.SDK.Core.BotPlugin("demo", DependencyOnly = true)]
+#endif
+public class Plugin
 {
     public static System.Type Contract => typeof(ShiroBot.SDK.Core.ShiroBotApiCompatibilityAttribute);
     [System.Runtime.CompilerServices.ModuleInitializer]

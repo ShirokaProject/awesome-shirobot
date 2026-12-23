@@ -37,12 +37,53 @@ PR 校验会检查 Schema、未知字段、ID 和仓库唯一性、GitHub URL、
   "name": "HelloPlugin",
   "description": "回复 ping 命令的示例插件。",
   "category": "utility",
+  "models": [],
   "authors": [{ "name": "Your Name", "url": "https://github.com/YOUR_NAME" }],
   "repository": "https://github.com/YOUR_NAME/HelloPlugin",
   "release": { "required": true, "assetPattern": "HelloPlugin.zip" },
   "deprecated": false
 }
 ```
+
+## 依赖插件与适用平台
+
+主要为其他插件提供接口的插件可在 `list.json` 中声明 `"dependencyOnly": true`，并省略 `models`。例如 Playground 为 AIChat 等插件提供沙盒接口，Dashboard 将它单独列在「依赖插件」中。生成器会跳过适用平台推断，仍会提取安装所需的 ABI。
+
+该标记只决定市场分组，不会自动安装依赖或改变加载顺序。兼有聊天功能和对外接口的普通插件可省略该标记，按下表声明适用范围。
+
+`list.json` 的插件可以用可选字段 `models` 声明适用平台。填写平台短名，例如 `QQ`、`Telegram` 或 `Discord`。支持自定义平台，名称以英文字母开头，可包含字母、数字、连字符和下划线，忽略大小写后不能重复。
+
+| 插件条目 | Dashboard 筛选 |
+| --- | --- |
+| `"models": ["QQ", "Telegram"]` | 在 QQ 和 Telegram 下都可找到 |
+| `"models": []` | 在通用插件及每个具体平台下都可找到 |
+| 普通插件省略 `models` | 生成器从发布 DLL 的 `ShiroBot.Model.*` 引用推断。已核验且只引用 SDK 的插件归为通用，无法判断时保留为待确认 |
+
+如果插件只为可选功能引用某个平台的程序集，或只依赖 SDK 却限定平台，请显式声明实际适用范围。`models` 只影响发现和展示，安装仍按发布 DLL 的 `compatibility.abi` 检查全部依赖。
+
+## 原生依赖和适用系统
+
+「包含 Native」可以和功能分类、适用平台或依赖插件分组同时使用。需要原生库的插件必须有明确的系统和架构范围。生成器可从发布包推断，也可在插件条目中声明实际支持的 RID。
+
+```json
+{
+  "native": {
+    "rids": ["win-x64", "linux-x64", "linux-musl-x64", "osx-arm64"]
+  }
+}
+```
+
+支持 `win`、`linux`、`linux-musl`、`osx` 与 `x64`、`arm64` 的八种组合。`linux` 表示 glibc，Alpine 需要 `linux-musl`。不使用原生库的插件省略 `native`。
+
+| 来源 | 生成器读取的内容 |
+| --- | --- |
+| `nuget` | DLL 内嵌的 `ShiroBot.PluginRuntimeManifest.json`。读取包名和 RID，不访问插件声明的包源 |
+| `bundled` | 插件 ZIP 中与主 DLL 同层的 `runtimes/<RID>/native/<库文件>` 或 `native.zip` |
+| `attachment` | 同一个 Release 的独立 `native.zip`，生成 `release.nativeAsset` 和单独的 SHA-256 摘要 |
+
+`native.zip` 内使用 `<RID>/<库文件>` 或 `runtimes/<RID>/native/<库文件>`。包内和独立附件二选一。主包匹配和下载次数统计均排除这个附件。手动上传插件时请把附件和入口 DLL 一起打成 ZIP。
+
+生成的 `native.sources`、`native.packages` 和 `native.rids` 供 Dashboard 展示。自动推断取各 NuGet 包与各自带来源的 RID 交集。如果同一库按系统拆为多个 NuGet 包，作者可显式声明每个系统实际需要的包都能满足的 RID，生成器会检查这些 RID 在 NuGet 资产中存在，且其他来源也有对应资产。静态检查无法验证系统库或实际运行效果。
 
 ## 字段说明
 

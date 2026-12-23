@@ -66,7 +66,7 @@
       "id": "telegram",
       "kind": "adapter",
       "name": "TgOfficialAdapter",
-      "description": "接入 Telegram 机器人，支持 Bot API、MTProto 与大文件自动切换的 hybrid 模式，提供消息、媒体、按钮、群管理及 Telegram Model 扩展接口。",
+      "description": "接入 Telegram 机器人，支持收发消息和媒体、使用按钮、管理群组。可混合使用 Bot API 和 MTProto，传输大文件时自动切换，并提供 Telegram 扩展接口。",
       "authors": [
         {
           "name": "ShirokaProject",
@@ -86,7 +86,7 @@
       "id": "telegram-user",
       "kind": "adapter",
       "name": "TgUserAdapter",
-      "description": "通过 MTProto 接入 Telegram 个人账号，支持消息和媒体收发、会话与历史查询，以及 Telegram Model 用户账号接口。首次授权使用 TgUserLogin。",
+      "description": "通过 MTProto 接入 Telegram 个人账号，支持收发消息和媒体、查询会话和历史记录，并提供用户账号接口。首次授权使用 TgUserLogin。",
       "authors": [
         {
           "name": "ShirokaProject",

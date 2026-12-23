@@ -8,6 +8,7 @@
       "name": "AIChat",
       "description": "支持 OpenAI-compatible 服务、多模型、共享上下文、图片与文件输入和网络搜索的 AI 聊天插件。",
       "category": "ai",
+      "models": [],
       "authors": [
         {
           "name": "greepar",
@@ -84,6 +85,7 @@
       "name": "MyParser",
       "description": "解析哔哩哔哩、抖音、小红书、微信视频号、网易云音乐等平台链接并生成聊天预览。",
       "category": "media",
+      "models": ["QQ", "Telegram", "Discord"],
       "authors": [
         {
           "name": "PVPGOOD",
@@ -101,8 +103,12 @@
       "id": "onebot-server",
       "kind": "plugin",
       "name": "OneBot Server",
-      "description": "将 ShiroBot 当前 QQ Adapter 的能力转换为 OneBot 11 HTTP、正向/反向 WebSocket 和 HTTP POST 服务。",
+      "description": "将适配器的通用消息能力转换为 OneBot 11 HTTP、正向/反向 WebSocket 和 HTTP POST 服务，按适配器能力提供 QQ 扩展。",
       "category": "infrastructure",
+      "native": {
+        "rids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64", "osx-x64", "osx-arm64"]
+      },
+      "models": [],
       "authors": [
         {
           "name": "ShirokaProject",
@@ -253,8 +259,9 @@
       "id": "playground",
       "kind": "plugin",
       "name": "Playground",
-      "description": "通过 Docker 沙盒执行 Bash、Python、Node.js、代码编译和媒体处理，支持 AIChat 附件、跨消息工作区复用与永久 Python 环境。",
+      "description": "为 AIChat 等插件提供 playground.exec、playground.run 等 Docker 沙盒接口，支持 Bash、Python、Node.js、代码编译、媒体处理、AIChat 附件、跨消息工作区复用与永久 Python 环境。",
       "category": "utility",
+      "dependencyOnly": true,
       "authors": [
         {
           "name": "greepar",

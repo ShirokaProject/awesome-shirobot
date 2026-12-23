@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import { inspectAsset } from "./inspect-asset.mjs";
-import { marketCompatibility } from "./market-compatibility.mjs";
+import { hostRids, marketCompatibility, pluginNative, resolvePluginModels } from "./market-compatibility.mjs";
 import { repositoryLicense } from "./repository-license.mjs";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -143,7 +143,7 @@ function validateSource(value) {
       "release",
       "deprecated",
     ];
-    const allowedKeys = [...requiredKeys, "deprecationReason"];
+    const allowedKeys = [...requiredKeys, "models", "native", "dependencyOnly", "deprecationReason"];
 
     if (!checkObject(plugin, path, requiredKeys, allowedKeys, errors)) {
       continue;
@@ -156,6 +156,18 @@ function validateSource(value) {
     checkString(plugin.name, `${path}.name`, errors, { maxLength: 100 });
     checkString(plugin.description, `${path}.description`, errors, { maxLength: 500 });
     checkString(plugin.category, `${path}.category`, errors, { pattern: /^[a-z0-9]+(?:-[a-z0-9]+)*$/, maxLength: 100 });
+    if (plugin.dependencyOnly !== undefined && typeof plugin.dependencyOnly !== "boolean") {
+      errors.push(`${path}.dependencyOnly must be a boolean`);
+    }
+    if (plugin.native !== undefined && checkObject(plugin.native, `${path}.native`, ["rids"], ["rids"], errors)) {
+      const { rids } = plugin.native;
+      if (!Array.isArray(rids) || !rids.length || new Set(rids).size !== rids.length || rids.some(rid => !hostRids.includes(rid)))
+        errors.push(`${path}.native.rids must contain distinct host RIDs: ${hostRids.join(", ")}`);
+    }
+    if (plugin.models !== undefined) {
+      if (plugin.dependencyOnly) errors.push(`${path}.models must be omitted for dependency-only plugins`);
+      else checkModels(plugin.models, `${path}.models`, errors);
+    }
     checkAuthors(plugin.authors, `${path}.authors`, errors);
     const assetMatcher = checkRelease(plugin.release, `${path}.release`, errors);
 
@@ -376,6 +388,21 @@ function checkString(value, path, errors, { pattern, maxLength } = {}) {
   }
 }
 
+function checkModels(models, path, errors) {
+  if (!Array.isArray(models)) {
+    errors.push(`${path} must be an array of Model names`);
+    return;
+  }
+  const seen = new Set();
+  for (const [index, name] of models.entries()) {
+    checkString(name, `${path}[${index}]`, errors, { pattern: /^[A-Za-z][A-Za-z0-9_-]*$/ });
+    if (typeof name !== "string") continue;
+    const key = name.toLowerCase();
+    if (seen.has(key)) errors.push(`${path}[${index}] duplicates Model ${name}`);
+    seen.add(key);
+  }
+}
+
 function checkHttpsUrl(value, path, errors) {
   checkString(value, path, errors, { maxLength: 500 });
   if (typeof value !== "string") {
@@ -471,9 +498,12 @@ async function resolvePlugin(plugin, repository, assetMatcher) {
   const publishedAt = requireDate(release.published_at ?? release.created_at, "release published_at");
   const pageUrl = requireGithubReleaseUrl(release.html_url, repository, "release html_url");
   const assets = Array.isArray(release.assets) ? release.assets : [];
-  const matchingAssets = assets.filter((asset) =>
-    asset?.state === "uploaded" && typeof asset.name === "string" && assetMatcher.test(asset.name),
-  );
+  const isNative = name => plugin.kind === "plugin" && name.toLowerCase() === "native.zip";
+  const matchesMain = name => !isNative(name) && assetMatcher.test(name);
+  const uploaded = assets.filter(asset => asset?.state === "uploaded" && typeof asset.name === "string");
+  const matchingAssets = uploaded.filter(asset => matchesMain(asset.name));
+  const companions = uploaded.filter(asset => isNative(asset.name));
+  if (companions.length > 1) throw new Error("Multiple native.zip assets on the same release");
   const releaseBase = {
     required: plugin.release.required,
     assetPattern: plugin.release.assetPattern,
@@ -502,33 +532,40 @@ async function resolvePlugin(plugin, repository, assetMatcher) {
     );
   }
 
-  const asset = matchingAssets[0];
-  const size = requireNonNegativeInteger(asset.size, "release asset size");
-  requireNonNegativeInteger(asset.download_count, "release asset download_count");
-  // Counted across every published release, so a new version does not start the plugin back at zero.
-  const downloadCount = totalDownloads(releases, assetMatcher);
-  const assetUrl = requireGithubReleaseUrl(asset.browser_download_url, repository, "release asset browser_download_url");
-  const expectedDigest = typeof asset.digest === "string" && /^sha256:[a-f0-9]{64}$/i.test(asset.digest) ? asset.digest : undefined;
-  const { digest, contract } = await inspectAsset(assetUrl, size, expectedDigest, requireString(asset.name, "release asset name"));
+  async function inspect(asset) {
+    const size = requireNonNegativeInteger(asset.size, "release asset size");
+    const url = requireGithubReleaseUrl(asset.browser_download_url, repository, "release asset browser_download_url");
+    const expected = /^sha256:[a-f0-9]{64}$/i.test(asset.digest) ? asset.digest : undefined;
+    const name = requireString(asset.name, "release asset name");
+    const { digest, contract } = await inspectAsset(url, size, expected, name);
+    return { file: { name, url, size, digest }, contract };
+  }
 
+  requireNonNegativeInteger(matchingAssets[0].download_count, "release asset download_count");
+  const { file: asset, contract } = await inspect(matchingAssets[0]);
+  const companion = companions.length ? await inspect(companions[0]) : null;
+  if (companion && (!companion.contract.native?.archive?.length ||
+      companion.file.url !== new URL(companion.file.name, asset.url).href))
+    throw new Error("Expected a valid native.zip alongside the plugin on the same release");
+
+  if (plugin.kind === "plugin") {
+    const native = pluginNative(plugin.native, contract.native, companion?.contract.native.archive);
+    if (native) plugin = { ...plugin, native };
+  }
   return marketPlugin(plugin, {
     ...releaseBase,
-    downloadCount,
-    asset: {
-      name: requireString(asset.name, "release asset name"),
-      url: assetUrl,
-      size,
-      digest,
-    },
+    downloadCount: totalDownloads(releases, matchesMain),
+    asset,
+    ...(companion && { nativeAsset: companion.file }),
   }, "available", "Latest release asset is available.", contract);
 }
 
-function totalDownloads(releases, assetMatcher) {
+function totalDownloads(releases, matchesMain) {
   let total = 0;
   for (const release of releases) {
     if (release?.draft !== false || release?.prerelease !== false || !Array.isArray(release.assets)) continue;
     for (const asset of release.assets) {
-      if (asset?.state !== "uploaded" || typeof asset.name !== "string" || !assetMatcher.test(asset.name)) continue;
+      if (asset?.state !== "uploaded" || typeof asset.name !== "string" || !matchesMain(asset.name)) continue;
       if (Number.isSafeInteger(asset.download_count) && asset.download_count >= 0) total += asset.download_count;
     }
   }
@@ -563,9 +600,20 @@ function emptyRelease(plugin) {
 
 function marketPlugin(plugin, release, status, message, contract) {
   const { release: ignoredReleasePolicy, ...metadata } = plugin;
+  const compatibility = marketCompatibility(contract);
+  if (plugin.kind === "plugin") {
+    const resolved = resolvePluginModels(plugin, contract, compatibility);
+    if (resolved.dependencyOnly) {
+      metadata.dependencyOnly = true;
+      delete metadata.models;
+    } else if (resolved.models !== undefined) {
+      metadata.models = resolved.models;
+      if (resolved.modelsInferred) metadata.modelsInferred = true;
+    }
+  }
   return {
     ...metadata,
-    compatibility: marketCompatibility(contract),
+    compatibility,
     release,
     health: {
       status,

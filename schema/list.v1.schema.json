@@ -100,6 +100,33 @@
           "type": "string",
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
+        "native": {
+          "description": "Supported host RIDs when the plugin needs native libraries.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rids"],
+          "properties": {
+            "rids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64", "osx-x64", "osx-arm64"] }
+            }
+          }
+        },
+        "dependencyOnly": {
+          "description": "List this plugin as an interface provider for other plugins, without Model filters.",
+          "type": "boolean"
+        },
+        "models": {
+          "description": "Supported Model names. An empty array means general support. Omit to infer from the release ABI.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
         "authors": {
           "type": "array",
           "minItems": 1,
@@ -124,6 +151,13 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "required": ["dependencyOnly"],
+            "properties": { "dependencyOnly": { "const": true } }
+          },
+          "then": { "not": { "required": ["models"] } }
+        },
         {
           "if": {
             "properties": {
