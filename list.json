@@ -260,7 +260,6 @@
       "name": "Playground",
       "description": "为 AIChat 等插件提供 playground.exec、playground.run 等 Docker 沙盒接口，支持 Bash、Python、Node.js、代码编译、媒体处理、AIChat 附件、跨消息工作区复用与永久 Python 环境。",
       "category": "utility",
-      "dependencyOnly": true,
       "authors": [
         {
           "name": "greepar",
