@@ -314,6 +314,27 @@
         "assetPattern": "ShiroBot.Plugin.Echo.dll"
       },
       "deprecated": false
+    },
+    {
+      "id": "appid-query",
+      "kind": "plugin",
+      "name": "AppID查询",
+      "description": "回复 #appid / #subid 查询 QQ 消息发送端的 AppID，支持引用消息或直接指定 AppID，仅显示 appid 不查询客户端版本。",
+      "category": "debug",
+      "models": [
+        "QQ"
+      ],
+      "authors": [
+        {
+          "name": "ZCode"
+        }
+      ],
+      "repository": "https://github.com/ShirokaProject/ShiroBot.Plugin.AppIdQuery",
+      "release": {
+        "required": true,
+        "assetPattern": "ShiroBot.Plugin.AppIdQuery.dll"
+      },
+      "deprecated": false
     }
   ]
 }
