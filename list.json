@@ -319,7 +319,7 @@
       "id": "appid-query",
       "kind": "plugin",
       "name": "AppID查询",
-      "description": "回复 #appid / #subid 查询 QQ 消息发送端的 AppID，支持引用消息或直接指定 AppID，仅显示 appid 不查询客户端版本。",
+      "description": "回复 #appid / #subid 查询 QQ 消息发送端的 AppID，支持引用消息或直接指定 AppID；默认仅显示 AppID，配置版本查询地址后可同时显示客户端版本。",
       "category": "debug",
       "models": [
         "QQ"
