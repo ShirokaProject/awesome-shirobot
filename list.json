@@ -300,7 +300,7 @@
       "kind": "plugin",
       "name": "Echo",
       "description": "使用 #echo 复读文本，默认仅机器人管理员可用，关闭权限限制后所有人均可使用。",
-      "category": "utility",
+      "category": "debug",
       "models": [],
       "authors": [
         {
